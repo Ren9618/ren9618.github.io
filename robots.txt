@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://ren9618.github.io/sitemap.xml
 Sitemap: https://ren9618.github.io/Hodozip/sitemap.xml
+Sitemap: https://ren9618.github.io/Yohaku/sitemap.xml

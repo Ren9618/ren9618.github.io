@@ -1006,6 +1006,60 @@ h2::after {
     border-radius: 12px;
 }
 
+/* ---------- Legal Pages ---------- */
+.legal-content {
+    width: min(90%, 50rem);
+    margin: clamp(5rem, 8vw, 7rem) auto 0;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+.legal-content h1,
+.legal-content h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.legal-content h1 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    text-wrap: balance;
+}
+
+.legal-content h2 {
+    display: block;
+    margin: 1.75rem 0 0;
+    font-size: 1.15rem;
+    letter-spacing: normal;
+}
+
+.legal-content h2::after {
+    display: none;
+}
+
+.legal-content p,
+.legal-content ul {
+    margin-top: 0.65rem;
+}
+
+.legal-content ul {
+    padding-inline-start: 1.5em;
+}
+
+.legal-content li + li {
+    margin-top: 0.35rem;
+}
+
+.legal-content a {
+    color: inherit;
+    text-underline-offset: 0.18em;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
     margin-top: 3rem;

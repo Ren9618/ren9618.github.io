@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 264" width="680" height="264">
+
+  <g fill="#12161F">
+    <polygon points="60,202 60,98 150,46 234,94.5 206,110.7 150,78.3 88,114.1 88,218.2" />
+    <polygon points="240,102.5 240,134.8 191.8,162.6 163.8,146.5" />
+    <polygon points="116,130.4 240,202 212,218.2 116,162.8" />
+  </g>
+
+  <g fill="#12161F" font-family="&#39;Montserrat&#39;, &#39;Inter&#39;, &#39;Roboto&#39;, &#39;Helvetica Neue&#39;, Arial, sans-serif" font-weight="700" font-size="82">
+    <text x="285" y="138" letter-spacing="2">RAYNO</text>
+    <text x="285" y="214" letter-spacing="1.5">WORKS</text>
+  </g>
+</svg>

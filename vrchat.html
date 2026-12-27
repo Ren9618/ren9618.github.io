@@ -4,15 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="ZKp2IVrQhjrzaVAF2PiH8LKatHasBkUKiwv11c35H_Y">
-    <title>VRChat 活動 | レイノワークス</title>
+    <title>VRChat ワールドと活動紹介 | レイノワークス</title>
     <meta name="description"
-        content="レイノ（Ren9618）の VRChat まわりの活動紹介ページ。ワールド制作、Discord Bot（VoiceChannel Notification System）の開発・運用、活動歴をまとめています。">
+        content="レイノ（Ren9618）が制作したVRChatワールド「スクラップマイン！解体＆採掘カンパニー」「レイジーアリーナ」の遊び方と、BOOTHショップ、Discord Botのご案内。">
     <link rel="canonical" href="https://ren9618.github.io/vrchat.html">
-    <meta property="og:title" content="VRChat 活動 | レイノワークス">
+    <meta property="og:title" content="VRChat ワールドと活動紹介 | レイノワークス">
     <meta property="og:description"
-        content="ワールド制作、Discord Bot の開発・運用、活動歴。レイノ（Ren9618）の VRChat まわりの活動紹介ページ。">
+        content="レイノ（Ren9618）が制作したVRChatワールド「スクラップマイン！解体＆採掘カンパニー」「レイジーアリーナ」の遊び方と、BOOTHショップ、Discord Botのご案内。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ren9618.github.io/vrchat.html">
+    <meta property="og:image" content="https://ren9618.github.io/assets/images/scrap-mine/world-thumbnail.webp">
+    <meta property="og:image:alt" content="スクラップマイン！解体＆採掘カンパニー">
+    <meta name="twitter:card" content="summary_large_image">
     <meta property="og:site_name" content="レイノワークス">
     <meta property="og:locale" content="ja_JP">
 
@@ -21,7 +24,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Audiowide&family=M+PLUS+Rounded+1c:wght@400;700&family=Zen+Kaku+Gothic+New:wght@300;400;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/style.css?v=20261227a">
+    <link rel="stylesheet" href="./assets/css/style.css?v=20261228a">
     <link rel="icon" href="./assets/images/branding/favicon.ico" type="image/x-icon">
     <link rel="icon" href="./assets/images/branding/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -33,16 +36,16 @@
                     src="./assets/images/branding/rayno-symbol.svg" alt="" class="logo-symbol"><span
                     class="logo-wordmark">RAYNO WORKS</span></a></div>
 
-        <div class="menu-toggle" id="mobile-menu">
+        <button type="button" class="menu-toggle" id="mobile-menu" aria-controls="main-nav" aria-expanded="false" aria-label="メニュー">
             <span class="bar"></span>
             <span class="bar"></span>
             <span class="bar"></span>
-        </div>
+        </button>
 
-        <nav class="nav-menu">
+        <nav id="main-nav" class="nav-menu" aria-label="メインメニュー">
             <ul>
                 <li><a href="./index.html#products">PRODUCTS</a></li>
-                <li><a href="./vrchat.html">VRCHAT</a></li>
+                <li><a href="./vrchat.html" aria-current="page">VRCHAT</a></li>
                 <li><a href="./index.html#creator-program">CREATOR</a></li>
                 <li><a href="./index.html#about">ABOUT</a></li>
                 <li><a href="./index.html#journal">JOURNAL</a></li>
@@ -53,16 +56,79 @@
 
     <main>
         <section id="vrchat" class="content-section vrchat-section">
-            <h2>VRCHAT ACTIVITY</h2>
-            <p class="section-subtitle">個人として続けている VRChat まわりの活動</p>
+            <h1>VRCHAT WORLDS</h1>
+            <p class="section-subtitle">レイノ（Ren9618）が制作したワールド</p>
+            <div class="world-grid">
+                <article class="world-card" id="scrap-mine">
+                    <a class="world-cover" href="https://vrchat.com/home/world/wrld_87f1ca26-f5af-4251-91ac-4d66b5471788/info" target="_blank" rel="noopener">
+                        <img src="./assets/images/scrap-mine/world-thumbnail.webp" width="2880" height="2160"
+                            alt="スクラップマイン！解体＆採掘カンパニーをVRChatで開く" decoding="async">
+                    </a>
+                    <div class="world-body">
+                        <h2>スクラップマイン！<span>解体＆採掘カンパニー</span></h2>
+                        <p class="world-meta">基本無料 ／ 1プレイ5分 ／ ソロ・マルチ</p>
+                        <p>廃工場と鉱山で、仲間と協力して目標額を稼ごう。廃車やコンテナ、光る鉱石を壊し、集めたスクラップで解体ツールや自動採掘機を強化できます。</p>
+                        <div class="world-actions">
+                            <a href="https://vrchat.com/home/world/wrld_87f1ca26-f5af-4251-91ac-4d66b5471788/info" target="_blank" rel="noopener" class="shop-button world-button" aria-label="スクラップマイン！をVRChatで開く">VRChatで開く ↗</a>
+                        </div>
+                        <details class="world-notes">
+                            <summary>協力プレイ・セーブ・応援アイテム</summary>
+                            <p>人数が増えると自動採掘機の効率が最大25％アップ。VRChatの保存機能（Persistence）で進行状況を個人ごとに記録するので、次回も続きから遊べます。</p>
+                            <p>1人あたりの獲得額ランキングと動画プレイヤー（YamaPlayer）もあります。</p>
+                            <p>World Store では協力ブーストや採掘機の外装などの応援アイテムを用意しています。進行をスキップする課金はありません。</p>
+                        </details>
+                        <details class="world-notes" lang="en">
+                            <summary>Scrap Mine Company (EN)</summary>
+                            <p>Smash cars, containers and glowing ores in five-minute missions, solo or with friends. Spend your scrap on better tools and an auto-miner. Your progress is saved between visits.</p>
+                        </details>
+                    </div>
+                </article>
 
+                <article class="world-card" id="rage-arena">
+                    <a class="world-cover" href="https://vrchat.com/home/world/wrld_245be650-0696-4bdc-9b77-30e8b2a6ce5e/info" target="_blank" rel="noopener">
+                        <img src="./assets/images/rage-arena/world-thumbnail.webp?v=20261228" width="2666" height="2000"
+                            alt="レイジーアリーナ / RAGE ARENA をVRChatで開く" decoding="async">
+                    </a>
+                    <div class="world-body">
+                        <h2>レイジーアリーナ<span lang="en">RAGE ARENA</span></h2>
+                        <p class="world-meta">無料 ／ PC・Quest・モバイル対応</p>
+                        <p>ハンマーを振り回して、目の前のものを次々に壊そう。スコアアタックや「1分無双」で自己ベストに挑戦し、ランキングで腕を競えます。</p>
+                        <div class="world-actions">
+                            <a href="https://vrchat.com/home/world/wrld_245be650-0696-4bdc-9b77-30e8b2a6ce5e/info" target="_blank" rel="noopener" class="shop-button world-button" aria-label="レイジーアリーナをVRChatで開く">VRChatで開く ↗</a>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdpHfoTfSI1Nt3_VVWpWRn5IWt60uyGe_zqXLkPUmc9dUAT3w/viewform" target="_blank" rel="noopener">フィードバック ↗</a>
+                        </div>
+                        <details class="world-notes">
+                            <summary>公開日とゲームモード</summary>
+                            <p>2026年12月13日に Community Labs で公開しました。記録を狙うならスコアアタック、短時間で思いきり壊すなら「1分無双」がおすすめです。</p>
+                        </details>
+                        <details class="world-notes" lang="en">
+                            <summary>Rage Arena (EN)</summary>
+                            <p>Grab a hammer and smash everything in sight. Chase a high score or try a one-minute round. Play for free on PC, Quest and mobile.</p>
+                        </details>
+                    </div>
+                </article>
+            </div>
+
+            <h2 class="product-group-title" id="vrchat-shop">VRChat向けギミック</h2>
+            <div class="booth-shop">
+                <div class="booth-logo" aria-hidden="true">
+                    <img class="logo-on-light" src="./assets/images/booth/rayno-works-logo-black-transparent.svg" alt="" width="680" height="264">
+                    <img class="logo-on-dark" src="./assets/images/booth/rayno-works-logo-white-transparent.svg" alt="" width="680" height="264">
+                </div>
+                <div class="booth-info">
+                    <strong>レイノワークス <span>VRChat向けショップ</span></strong>
+                    <p><a href="./index.html#vrchat-products">Portal Explorer などのギミック一覧を見る →</a></p>
+                </div>
+                <a href="https://ray9618.booth.pm/" target="_blank" rel="noopener" class="shop-button booth-button">
+                    <img src="./assets/images/Booth_logo_icon.svg" alt="" width="20" height="20">BOOTHで見る ↗
+                </a>
+            </div>
+
+            <h2 class="product-group-title">その他のワールドと活動</h2>
             <div class="vrc-layout">
                 <div class="avatar-container vrc-visual" id="avatar-container">
-                    <!-- ベース動画（待機） - Safari向けHEVC Alpha優先 -->
-                    <video class="avatar-video avatar-base" id="avatar-base" autoplay muted playsinline>
-                        <source src="./assets/hevc_alpha/idle.mov" type="video/quicktime">
-                        <source src="./assets/webm/idle.webm" type="video/webm">
-                    </video>
+                    <!-- 画面に入ったときに待機動画を読み込む -->
+                    <video class="avatar-video avatar-base" id="avatar-base" muted playsinline></video>
                     <!-- モーション動画（クロスフェード用に2つ） -->
                     <video class="avatar-video avatar-motion" id="avatar-motion-1" muted playsinline>
                     </video>
@@ -72,45 +138,50 @@
 
                 <div class="vrc-list">
                     <div class="vrc-card">
-                        <h4>🌐 ワールド制作</h4>
-                        <p>「0秒でV睡できるワールド」をはじめ複数のワールドを制作・公開中。「0秒でV睡できるワールド」は 7,000 Visits を達成しました。VRChat 向けには、ワールドポータルブラウザ「Portal Explorer」、無料の「Portal Explorer Lite」「雨のち晴れギミック」、破壊ワールド「レイジーアリーナ / RAGE ARENA」を展開し、<a href="https://ray9618.booth.pm/" target="_blank" rel="noopener">BOOTH ショップ「レイノワークス」</a>で販売中です。</p>
+                        <h3>0秒でV睡できるワールド</h3>
+                        <p>累計訪問数が7,000回を超えました。</p>
                         <div class="work-gallery vrc-gallery">
-                            <img src="./assets/images/world/world_1.webp" alt="VRChatワールドのスクリーンショット1"
+                            <img src="./assets/images/world/world_1.webp" alt="暖色の照明に包まれたベッドと階段"
                                 class="work-thumbnail" loading="lazy" decoding="async">
-                            <img src="./assets/images/world/world_2.webp" alt="VRChatワールドのスクリーンショット2"
+                            <img src="./assets/images/world/world_2.webp" alt="夜のテラスのテーブルと椅子"
                                 class="work-thumbnail" loading="lazy" decoding="async">
-                            <img src="./assets/images/world/world_3.webp" alt="VRChatワールドのスクリーンショット3"
+                            <img src="./assets/images/world/world_3.webp" alt="カウンターのあるリビングとキッチン"
                                 class="work-thumbnail" loading="lazy" decoding="async">
                         </div>
                         <div class="shop-links">
                             <a href="https://vrchat.com/home/world/wrld_2dc4d31a-37fe-41a5-b888-39402b844837/info"
-                                target="_blank" rel="noopener" class="shop-button vrc-button">
-                                🌐 ワールドを見る
+                                target="_blank" rel="noopener" class="shop-button world-button">
+                                VRChatで開く ↗
                             </a>
                         </div>
                     </div>
 
                     <div class="vrc-card">
-                        <h4>🤖 Discord Bot</h4>
-                        <p>VoiceChannel Notification System — ボイスチャンネルへの参加・退出を通知する Discord Bot を開発・運用中。</p>
+                        <h3>レイノ。のぽーたるわーるど！</h3>
+                        <p>「Portal Explorer」でワールドを検索して、その場でポータルを開けます。</p>
                         <div class="shop-links">
-                            <a href="https://discord.com/oauth2/authorize?client_id=626812517427183650&permissions=8&integration_type=0&scope=bot"
-                                target="_blank" rel="noopener" class="shop-button discord-button">
-                                🤖 Botを招待
-                            </a>
+                            <a href="https://vrchat.com/home/world/wrld_39aff5b4-1e64-43c4-8715-cfbc26dc5fd6" target="_blank" rel="noopener" class="shop-button world-button">VRChatで開く ↗</a>
                         </div>
+                    </div>
+
+                    <div class="vrc-card" id="discord-bot">
+                        <h3>Discord Bot</h3>
+                        <p>VoiceChannel Notification System は、ボイスチャンネルへの参加と退出を通知する Bot です。</p>
                         <p class="legal-links">
-                            <a href="./terms-of-service.html">利用規約</a> ・
-                            <a href="./privacy-policy.html">プライバシーポリシー</a>
+                            <a href="./terms-of-service.html">Bot の利用規約</a>
+                            <a href="./privacy-policy.html">Bot のプライバシーポリシー</a>
                         </p>
+                        <div class="shop-links">
+                            <a href="https://discord.com/oauth2/authorize?client_id=626812517427183650&amp;permissions=8&amp;integration_type=0&amp;scope=bot"
+                                target="_blank" rel="noopener" class="shop-button discord-button">Discordに招待 ↗</a>
+                            <span class="section-note">招待時に管理者権限をリクエストします。</span>
+                        </div>
                     </div>
 
                     <div class="vrc-card">
-                        <h4>📅 活動歴</h4>
-                        <p>2018 年 5 月に VRChat を開始し、2024 年 12 月に Trusted User に到達。そのほか、MMD 動画の制作（<a
-                                href="https://www.youtube.com/@ray_9618" target="_blank" rel="noopener">YouTube</a>）や 2024
-                            年の初音ミクファンメイドライブでの PA 担当、BOOTH でのアバター用ギミック・アセットの制作・販売（<a
-                                href="https://ray9618.booth.pm/" target="_blank" rel="noopener">BOOTH ショップ「レイノワークス」</a>）があります。</p>
+                        <h3>活動歴</h3>
+                        <p>2018年5月にVRChatを始め、2024年12月にTrusted Userに到達しました。MMD動画を<a
+                                href="https://www.youtube.com/@ray_9618" target="_blank" rel="noopener">YouTube</a>で公開しています。2024年には初音ミクのファンメイドライブで音響（PA）を担当しました。</p>
                     </div>
                 </div>
             </div>
@@ -119,11 +190,11 @@
 
     <!-- 画像拡大表示（ライトボックス） -->
     <div class="lightbox-overlay" id="lightbox">
-        <img src="" alt="拡大画像" id="lightbox-img">
+        <img alt="拡大画像" id="lightbox-img">
     </div>
 
     <footer class="site-footer">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <button class="theme-toggle" id="theme-toggle" aria-label="ライトモードとダークモードを切り替える">
             <span class="icon-sun">☀️</span>
             <span class="icon-moon">🌙</span>
         </button>
@@ -141,8 +212,8 @@
         <div class="footer-nav">
             <ul>
                 <li><a href="./index.html">トップページ</a></li>
-                <li><a href="./privacy-policy.html">プライバシーポリシー</a></li>
-                <li><a href="./terms-of-service.html">利用規約</a></li>
+                <li><a href="./site-terms.html">サイト利用規約</a></li>
+                <li><a href="./site-privacy.html">サイトのプライバシーポリシー</a></li>
             </ul>
         </div>
 
@@ -151,7 +222,7 @@
         <p>&copy; 2026 レイノワークス / Rayno Works. All Rights Reserved.</p>
     </footer>
 
-    <script src="./assets/js/main.js"></script>
+    <script src="./assets/js/main.js?v=20261228a"></script>
 </body>
 
 </html>

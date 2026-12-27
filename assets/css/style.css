@@ -12,6 +12,7 @@
     /* パステルブルー */
     --accent-color: #ffc6ff;
     --text-secondary: #7a6a7b;
+    --link-color: #405b99;
     --card-bg: rgba(255, 255, 255, 0.72);
     --card-border: rgba(160, 196, 255, 0.35);
     --header-bg: rgba(255, 255, 255, 0.7);
@@ -24,6 +25,7 @@
         --bg-color: #1a1520;
         --text-color: #e8e0ea;
         --text-secondary: #b8acba;
+        --link-color: #accaff;
         --card-bg: rgba(40, 30, 50, 0.55);
         --card-border: rgba(160, 196, 255, 0.2);
         --header-bg: rgba(26, 21, 32, 0.7);
@@ -34,6 +36,7 @@
     --bg-color: #1a1520;
     --text-color: #e8e0ea;
     --text-secondary: #b8acba;
+    --link-color: #accaff;
     --card-bg: rgba(40, 30, 50, 0.55);
     --card-border: rgba(160, 196, 255, 0.2);
     --header-bg: rgba(26, 21, 32, 0.7);
@@ -43,6 +46,16 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+main [id] {
+    scroll-margin-top: 5rem;
 }
 
 body {
@@ -124,11 +137,14 @@ nav a {
     transition: color 0.2s;
 }
 
-nav a:hover {
-    color: var(--primary-color);
+.nav-menu a:hover,
+.nav-menu a[aria-current="page"] {
+    color: var(--link-color);
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
 }
 
-.site-header.header-hidden {
+.site-header.header-hidden:not(:focus-within) {
     transform: translateY(-100%);
     transition: transform 0.3s ease;
 }
@@ -137,6 +153,9 @@ nav a:hover {
     display: none;
     flex-direction: column;
     cursor: pointer;
+    border: 0;
+    padding: 0.6rem;
+    background: none;
     gap: 5px;
 }
 
@@ -189,7 +208,7 @@ nav a:hover {
     gap: 0.75rem;
 }
 
-.cta-secondary {
+.cta-button.cta-secondary {
     background: transparent;
     color: var(--text-color);
     border: 1px solid var(--card-border);
@@ -255,7 +274,7 @@ nav a:hover {
     font-family: var(--font-heading);
     font-size: 0.82rem;
     font-weight: 700;
-    color: var(--primary-color);
+    color: var(--link-color);
     white-space: nowrap;
     flex-shrink: 0;
 }
@@ -276,16 +295,21 @@ nav a:hover {
     font-family: 'Audiowide', var(--font-heading);
     font-size: 0.95rem;
     letter-spacing: 0.4em;
-    color: var(--secondary-color);
+    color: var(--link-color);
     margin-bottom: 1rem;
 }
 
 .hero-content h1 {
     font-family: var(--font-heading);
-    font-size: 2.6rem;
+    font-size: clamp(1.6rem, 8vw, 2.6rem);
     line-height: 1.35;
     margin-bottom: 1.25rem;
     color: var(--text-color);
+}
+
+.hero-content h1 span,
+.legal-content h1 span {
+    display: inline-block;
 }
 
 .hero-lead {
@@ -298,7 +322,7 @@ nav a:hover {
     display: inline-block;
     padding: 0.9rem 2.4rem;
     background: var(--primary-color);
-    color: #ffffff;
+    color: #442336;
     text-decoration: none;
     font-family: var(--font-heading);
     font-weight: 700;
@@ -336,7 +360,8 @@ nav a:hover {
     scroll-margin-top: 90px;
 }
 
-h2 {
+.content-section > h2:not(.product-group-title),
+.vrchat-section > h1 {
     font-family: 'Audiowide', var(--font-heading);
     font-weight: 400;
     font-size: 1.7rem;
@@ -348,7 +373,8 @@ h2 {
     width: 100%;
 }
 
-h2::after {
+.content-section > h2:not(.product-group-title)::after,
+.vrchat-section > h1::after {
     content: '';
     display: block;
     width: 50px;
@@ -373,7 +399,7 @@ h2::after {
 
 .products-free {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 1.5rem;
     margin-bottom: 2rem;
 }
@@ -409,7 +435,7 @@ h2::after {
     font-family: var(--font-heading);
     font-size: 1.35rem;
     color: var(--text-color);
-    margin: 2.75rem 0 0.5rem;
+    margin: 2.75rem 0 1rem;
     padding-left: 0.85rem;
     border-left: 4px solid var(--primary-color);
 }
@@ -426,7 +452,7 @@ h2::after {
 }
 
 .product-group-lead a {
-    color: var(--secondary-color);
+    color: var(--link-color);
     font-weight: 600;
     text-decoration: none;
 }
@@ -490,7 +516,7 @@ h2::after {
 }
 
 .compare-table a:hover {
-    color: var(--primary-color);
+    color: var(--link-color);
     text-decoration: underline;
 }
 
@@ -514,14 +540,6 @@ h2::after {
     color: var(--text-color);
 }
 
-.buy-button {
-    background: #5b7fe0;
-}
-
-.booth-button {
-    background: #e5484d;
-}
-
 .work-status {
     display: inline-block;
     padding: 0.25rem 0.75rem;
@@ -535,7 +553,7 @@ h2::after {
 
 .work-status.flagship {
     background: var(--primary-color);
-    color: #ffffff;
+    color: #442336;
 }
 
 .work-status.free {
@@ -637,7 +655,7 @@ h2::after {
     gap: 0.5rem;
     padding: 0.5rem 1rem;
     background: var(--primary-color);
-    color: #ffffff;
+    color: #442336;
     text-decoration: none;
     border-radius: 20px;
     font-size: 0.85rem;
@@ -651,8 +669,19 @@ h2::after {
     box-shadow: 0 5px 15px rgba(255, 158, 181, 0.4);
 }
 
+.buy-button {
+    background: #425fb0;
+    color: #fff;
+}
+
+.booth-button {
+    background: #b92c3c;
+    color: #fff;
+}
+
 .github-button {
     background: #24292f;
+    color: #fff;
 }
 
 .github-button:hover {
@@ -670,13 +699,170 @@ h2::after {
 /* VRChat 関連製品 */
 .products-vrchat {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 1.5rem;
     margin-bottom: 1.5rem;
 }
 
 .vrchat-card.featured {
     grid-column: 1 / -1;
+}
+
+/* BOOTH のロゴはショップの案内にのみ表示 */
+.booth-shop {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+}
+
+.booth-logo {
+    width: 150px;
+    flex: none;
+}
+
+.booth-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.booth-logo .logo-on-dark,
+[data-theme="dark"] .booth-logo .logo-on-light {
+    display: none;
+}
+
+[data-theme="dark"] .booth-logo .logo-on-dark {
+    display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .booth-logo .logo-on-light {
+        display: none;
+    }
+
+    :root:not([data-theme="light"]) .booth-logo .logo-on-dark {
+        display: block;
+    }
+}
+
+.booth-info {
+    flex: 1;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--card-border);
+}
+
+.booth-info strong {
+    font: 700 1.1rem var(--font-heading);
+}
+
+.booth-info span {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.booth-info p {
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+}
+
+.booth-info a,
+.world-actions a:not(.shop-button),
+.contact-note a {
+    color: var(--link-color);
+    text-underline-offset: 0.2em;
+}
+
+/* 公開ゲームワールド */
+.world-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(325px, 100%), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.world-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(54, 45, 93, 0.06);
+}
+
+.world-cover,
+.world-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 19px 19px 0 0;
+}
+
+.world-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem 1.5rem;
+    font-size: 0.95rem;
+}
+
+.world-body :is(h2, h4) {
+    font: 700 1.32rem/1.4 var(--font-heading);
+}
+
+.world-body :is(h2, h4) span {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+}
+
+.world-meta {
+    margin: 0.8rem 0 0.45rem;
+    font-size: 0.86rem;
+    color: var(--link-color);
+    font-weight: 700;
+}
+
+.world-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    padding-top: 1rem;
+    font-size: 0.85rem;
+}
+
+#products .world-actions {
+    margin-top: auto;
+}
+
+.world-button {
+    background: #334468;
+    color: white;
+}
+
+.world-notes {
+    margin-top: 0.9rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--card-border);
+    font-size: 0.9rem;
+}
+
+.world-notes summary {
+    color: var(--link-color);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.world-notes p {
+    margin-top: 0.5rem;
 }
 
 .other-products-title {
@@ -734,7 +920,7 @@ h2::after {
 }
 
 .demo-worlds a {
-    color: var(--secondary-color);
+    color: var(--link-color);
     font-weight: 600;
     font-size: 0.88rem;
     text-decoration: none;
@@ -818,7 +1004,7 @@ h2::after {
 }
 
 .list-link {
-    color: var(--secondary-color);
+    color: var(--link-color);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.9rem;
@@ -827,7 +1013,7 @@ h2::after {
 
 .list-link:hover {
     text-decoration: underline;
-    color: var(--primary-color);
+    color: var(--link-color);
 }
 
 /* ---------- お知らせ ---------- */
@@ -868,12 +1054,12 @@ h2::after {
 
 .tag-release {
     background: var(--primary-color);
-    color: #ffffff;
+    color: #442336;
 }
 
 .tag-info {
     background: var(--secondary-color);
-    color: #ffffff;
+    color: #243756;
 }
 
 .tag-update {
@@ -891,7 +1077,7 @@ h2::after {
 }
 
 .news-title a:hover {
-    color: var(--primary-color);
+    color: var(--link-color);
     text-decoration: underline;
 }
 
@@ -928,7 +1114,7 @@ h2::after {
     font-family: 'Audiowide', var(--font-heading);
     font-size: 0.9rem;
     letter-spacing: 0.18em;
-    color: var(--secondary-color);
+    color: var(--link-color);
     vertical-align: middle;
 }
 
@@ -939,7 +1125,7 @@ h2::after {
 
 .about-tagline {
     font-size: 0.95rem;
-    color: var(--secondary-color);
+    color: var(--link-color);
 }
 
 .about-content {
@@ -952,7 +1138,7 @@ h2::after {
 }
 
 .about-content a {
-    color: var(--secondary-color);
+    color: var(--link-color);
     font-weight: 600;
     text-decoration: none;
 }
@@ -990,7 +1176,7 @@ h2::after {
 }
 
 .about-links a {
-    color: var(--secondary-color);
+    color: var(--link-color);
     text-decoration: none;
     font-weight: 600;
 }
@@ -1007,7 +1193,7 @@ h2::after {
 /* ---------- 発信メディア ---------- */
 .journal-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 1.5rem;
 }
 
@@ -1036,7 +1222,7 @@ h2::after {
     padding: 0.25rem 0.75rem;
     border-radius: 12px;
     background: var(--secondary-color);
-    color: #ffffff;
+    color: #243756;
     margin-bottom: 1rem;
 }
 
@@ -1054,7 +1240,7 @@ h2::after {
 
 .journal-more {
     font-weight: 700;
-    color: var(--primary-color);
+    color: var(--link-color);
     font-size: 0.9rem;
 }
 
@@ -1065,7 +1251,7 @@ h2::after {
 }
 
 .journal-extra a {
-    color: var(--secondary-color);
+    color: var(--link-color);
     font-weight: 600;
     text-decoration: none;
 }
@@ -1161,7 +1347,7 @@ h2::after {
 .faq-item summary::after {
     content: '+';
     font-size: 1.25rem;
-    color: var(--primary-color);
+    color: var(--link-color);
 }
 
 .faq-item[open] summary::after {
@@ -1175,7 +1361,7 @@ h2::after {
 }
 
 .faq-item a {
-    color: var(--primary-color);
+    color: var(--link-color);
     text-decoration: none;
 }
 
@@ -1185,17 +1371,18 @@ h2::after {
 
 /* ---------- VRChat ページ ---------- */
 .vrchat-section {
-    padding-top: 120px;
+    padding-top: 100px;
 }
 
 .vrc-layout {
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     gap: 2.5rem;
 }
 
 .vrc-visual {
-    position: relative;
+    position: sticky;
+    top: 6rem;
     width: 280px;
     height: 350px;
     flex-shrink: 0;
@@ -1240,7 +1427,7 @@ h2::after {
     padding: 1.25rem 1.5rem;
 }
 
-.vrc-card h4 {
+.vrc-card h3 {
     font-family: var(--font-heading);
     color: var(--text-color);
     margin-bottom: 0.5rem;
@@ -1251,8 +1438,8 @@ h2::after {
     font-size: 0.92rem;
 }
 
-.vrc-card a {
-    color: var(--secondary-color);
+.vrc-card a:not(.shop-button) {
+    color: var(--link-color);
     font-weight: 600;
     text-decoration: none;
 }
@@ -1268,15 +1455,23 @@ h2::after {
 
 .discord-button {
     background: #5865F2;
+    color: white;
 }
 
 .discord-button:hover {
     background: #4752c4;
 }
 
-.legal-links {
-    margin-top: 1rem;
-    font-size: 0.8rem;
+.legal-links,
+.legal-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin-top: 0.75rem;
+}
+
+.vrc-card .shop-links {
+    align-items: center;
 }
 
 .work-gallery {
@@ -1348,7 +1543,6 @@ h2::after {
 .legal-content h1 {
     margin-bottom: 1.25rem;
     font-size: clamp(1.4rem, 3vw, 2rem);
-    text-wrap: balance;
 }
 
 .legal-content h2 {
@@ -1356,10 +1550,6 @@ h2::after {
     margin: 1.75rem 0 0;
     font-size: 1.15rem;
     letter-spacing: normal;
-}
-
-.legal-content h2::after {
-    display: none;
 }
 
 .legal-content p,
@@ -1376,8 +1566,21 @@ h2::after {
 }
 
 .legal-content a {
-    color: inherit;
+    color: var(--link-color);
     text-underline-offset: 0.18em;
+}
+
+.legal-content .legal-scope {
+    margin: 0 0 0.6rem;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+.legal-related {
+    padding-block: 0.8rem;
+    margin-bottom: 1.5rem;
+    border-block: 1px solid var(--card-border);
+    font-size: 0.9rem;
 }
 
 /* ---------- フッター ---------- */
@@ -1458,7 +1661,7 @@ h2::after {
     padding: 0.5rem 1.25rem;
     border-radius: 50px;
     background: var(--primary-color);
-    color: #ffffff;
+    color: #442336;
     text-decoration: none;
     font-family: var(--font-heading);
     font-weight: 700;
@@ -1475,11 +1678,11 @@ h2::after {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1.5rem;
+    gap: 0.75rem 1.5rem;
 }
 
 .footer-nav a {
-    color: var(--secondary-color);
+    color: var(--link-color);
     text-decoration: none;
     font-weight: 600;
 }
@@ -1543,7 +1746,7 @@ h2::after {
         top: 0;
         bottom: auto;
         left: auto;
-        right: -100%;
+        right: 0;
         width: 100%;
         height: 100dvh;
         background: var(--bg-color);
@@ -1551,18 +1754,22 @@ h2::after {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        transition: 0.3s ease-in-out;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.2s, visibility 0.2s;
+        overflow-y: auto;
         z-index: 99;
     }
 
     .nav-menu.active {
-        right: 0;
+        opacity: 1;
+        visibility: visible;
     }
 
     .nav-menu ul {
         flex-direction: column;
         align-items: center;
-        gap: 2.5rem;
+        gap: min(2.5rem, 4vh);
     }
 
     .nav-menu a {
@@ -1579,6 +1786,7 @@ h2::after {
     }
 
     .hero-content {
+        flex-basis: auto;
         max-width: 100%;
     }
 
@@ -1587,6 +1795,7 @@ h2::after {
     }
 
     .hero-purpose {
+        flex-basis: auto;
         width: 100%;
         max-width: 560px;
         text-align: left;
@@ -1599,6 +1808,22 @@ h2::after {
 
     .content-section {
         padding: 3.5rem 5% 1.5rem;
+    }
+
+    .vrchat-section {
+        padding-top: 5.5rem;
+    }
+
+    .vrchat-section > h1 {
+        font-size: clamp(1.2rem, 6vw, 1.7rem);
+    }
+
+    .booth-shop {
+        flex-wrap: wrap;
+    }
+
+    .booth-info {
+        min-width: min(15rem, 100%);
     }
 
     .table-hint {
@@ -1650,6 +1875,8 @@ h2::after {
     }
 
     .vrc-visual {
+        position: relative;
+        top: auto;
         width: min(64vw, 280px);
         height: auto;
         aspect-ratio: 4 / 5;
@@ -1661,5 +1888,28 @@ h2::after {
 
     .vrc-gallery {
         max-width: 100%;
+    }
+}
+
+@media (max-width: 740px) {
+    .hero-actions .cta-button {
+        padding: 0.8rem 1.1rem;
+    }
+
+    .booth-shop {
+        flex-direction: column;
+        gap: 0.75rem;
+        text-align: center;
+    }
+
+    .booth-info {
+        border: 0;
+        padding: 0;
+    }
+
+    .world-body,
+    .product-card,
+    .vrc-card {
+        padding: 1.2rem;
     }
 }

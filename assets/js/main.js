@@ -1,41 +1,43 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // アンカーリンクのスムーズスクロール
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                e.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
-    });
-
     // モバイルメニューの開閉
     const menuToggle = document.querySelector('#mobile-menu');
     const navMenu = document.querySelector('.nav-menu');
     const navLinks = document.querySelectorAll('.nav-menu a');
 
     if (menuToggle && navMenu) {
+        function setMenuOpen(open) {
+            menuToggle.setAttribute('aria-expanded', String(open));
+            menuToggle.classList.toggle('is-active', open);
+            navMenu.classList.toggle('active', open);
+        }
+
         menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('is-active');
-            navMenu.classList.toggle('active');
+            setMenuOpen(!navMenu.classList.contains('active'));
         });
 
         navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('is-active');
-                navMenu.classList.remove('active');
-            });
+            link.addEventListener('click', () => setMenuOpen(false));
         });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+                setMenuOpen(false);
+                menuToggle.focus();
+            }
+        });
+
+        window.matchMedia('(max-width: 900px)').addEventListener('change', () => setMenuOpen(false));
     }
 
     // テーマ切り替え
     const themeToggle = document.querySelector('#theme-toggle');
     const root = document.documentElement;
 
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-        root.setAttribute('data-theme', savedTheme);
+    try {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) root.setAttribute('data-theme', savedTheme);
+    } catch {
+        // サイトデータの保存が無効な場合は端末の配色を使う
     }
 
     if (themeToggle) {
@@ -53,7 +55,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             root.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
+            try {
+                localStorage.setItem('theme', newTheme);
+            } catch {
+                // このページを開いている間だけ適用する
+            }
         });
     }
 
@@ -117,9 +123,9 @@ document.addEventListener('DOMContentLoaded', () => {
         let randomTimer = null;
         let currentMotionVideo = null;
         const videoCache = new Map();
+        let avatarInView = false;
 
         avatarBase.loop = true;
-        avatarBase.play().catch(() => { });
 
         async function fetchVideo(src) {
             if (videoCache.has(src)) {
@@ -186,19 +192,39 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function scheduleRandomMotion() {
+            if (!avatarInView || document.hidden || isPlayingMotion || randomTimer) return;
             const delay = 5000 + Math.random() * 10000;
             randomTimer = setTimeout(() => {
+                randomTimer = null;
                 const randomSrc = randomMotions[Math.floor(Math.random() * randomMotions.length)];
                 playMotion(randomSrc);
             }, delay);
         }
 
+        // ワールド紹介を見ている間は画面外のアバター動画を読み込まない
+        function updateAvatarPlayback() {
+            if (avatarInView && !document.hidden) {
+                if (!avatarBase.src) avatarBase.src = `${videoDir}/idle${videoExt}`;
+                avatarBase.play().catch(() => { });
+                scheduleRandomMotion();
+            } else {
+                clearTimeout(randomTimer);
+                randomTimer = null;
+                avatarBase.pause();
+            }
+        }
+
+        const avatarObserver = new IntersectionObserver(([entry]) => {
+            avatarInView = entry.isIntersecting;
+            updateAvatarPlayback();
+        });
+        avatarObserver.observe(avatarContainer);
+        document.addEventListener('visibilitychange', updateAvatarPlayback);
+
         avatarContainer.addEventListener('click', () => {
             const randomAction = actionMotions[Math.floor(Math.random() * actionMotions.length)];
             playMotion(randomAction, true, true);
         });
-
-        scheduleRandomMotion();
     }
 
     // ヘッダーのスクロール表示/非表示（モバイル用）
@@ -210,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentScrollY = window.scrollY;
         const isMobile = window.innerWidth <= 900;
 
-        if (isMobile && currentScrollY > 100) {
+        if (isMobile && currentScrollY > 100 && !navMenu?.classList.contains('active')) {
             if (currentScrollY > lastScrollY) {
                 header.classList.add('header-hidden');
             } else {

@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>利用規約 | レイノワークス</title>
+    <title>Discord Bot「VoiceChannel Notification System」の利用規約 | レイノワークス</title>
     <meta name="description"
         content="Discord Bot「VoiceChannel Notification System」の導入と利用に関する条件を定めます。">
     <link rel="canonical" href="https://ren9618.github.io/terms-of-service.html">
-    <meta property="og:title" content="利用規約 | レイノワークス">
+    <meta property="og:title" content="Discord Bot「VoiceChannel Notification System」の利用規約 | レイノワークス">
     <meta property="og:description"
         content="Discord Bot「VoiceChannel Notification System」の導入と利用に関する条件を定めます。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ren9618.github.io/terms-of-service.html">
-    <meta property="og:image" content="https://ren9618.github.io/assets/images/megrab/ogp.webp">
+    <meta property="og:image" content="https://ren9618.github.io/apple-touch-icon.png">
     <meta property="og:site_name" content="レイノワークス">
     <meta property="og:locale" content="ja_JP">
 
@@ -22,7 +22,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Audiowide&family=M+PLUS+Rounded+1c:wght@400;700&family=Zen+Kaku+Gothic+New:wght@300;400;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/style.css?v=20261227a">
+    <link rel="stylesheet" href="./assets/css/style.css?v=20261228a">
     <link rel="icon" href="./assets/images/branding/favicon.ico" type="image/x-icon">
     <link rel="icon" href="./assets/images/branding/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -34,13 +34,13 @@
                     src="./assets/images/branding/rayno-symbol.svg" alt="" class="logo-symbol"><span
                     class="logo-wordmark">RAYNO WORKS</span></a></div>
 
-        <div class="menu-toggle" id="mobile-menu">
+        <button type="button" class="menu-toggle" id="mobile-menu" aria-controls="main-nav" aria-expanded="false" aria-label="メニュー">
             <span class="bar"></span>
             <span class="bar"></span>
             <span class="bar"></span>
-        </div>
+        </button>
 
-        <nav class="nav-menu">
+        <nav id="main-nav" class="nav-menu" aria-label="メインメニュー">
             <ul>
                 <li><a href="./index.html#products">PRODUCTS</a></li>
                 <li><a href="./vrchat.html">VRCHAT</a></li>
@@ -53,7 +53,9 @@
     </header>
 
     <main class="legal-content">
-        <h1>VoiceChannel Notification System 利用規約</h1>
+        <p class="legal-scope"><a href="./vrchat.html#discord-bot">Discord Bot</a> / VoiceChannel Notification System</p>
+        <h1>Discord Bot の利用規約</h1>
+        <p class="legal-related"><a href="./privacy-policy.html">Bot のプライバシーポリシー</a><a href="./site-terms.html">サイトの利用規約</a></p>
 
         <p>この利用規約（以下、「本規約」といいます。）は、レイノワークス（以下、「Bot開発者」といいます。）がこのDiscord上で提供するVoiceChannel Notification
             System（以下、「本サービス」といいます。）の利用条件を定めるものです。Botを導入したサーバーの皆さま（以下、「ユーザー」といいます。）には、本規約に従って、本サービスをご利用いただきます。</p>
@@ -140,7 +142,7 @@
     </main>
 
     <footer class="site-footer">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <button class="theme-toggle" id="theme-toggle" aria-label="ライトモードとダークモードを切り替える">
             <span class="icon-sun">☀️</span>
             <span class="icon-moon">🌙</span>
         </button>
@@ -158,8 +160,8 @@
         <div class="footer-nav">
             <ul>
                 <li><a href="./index.html">トップページ</a></li>
-                <li><a href="./privacy-policy.html">プライバシーポリシー</a></li>
-                <li><a href="./terms-of-service.html">利用規約</a></li>
+                <li><a href="./site-terms.html">サイト利用規約</a></li>
+                <li><a href="./site-privacy.html">サイトのプライバシーポリシー</a></li>
             </ul>
         </div>
 
@@ -168,7 +170,7 @@
         <p>&copy; 2026 レイノワークス / Rayno Works. All Rights Reserved.</p>
     </footer>
 
-    <script src="./assets/js/main.js"></script>
+    <script src="./assets/js/main.js?v=20261228a"></script>
 </body>
 
 </html>

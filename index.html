@@ -4,27 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="ZKp2IVrQhjrzaVAF2PiH8LKatHasBkUKiwv11c35H_Y">
-    <title>レイノワークス | ソフトウェアの企画・開発・販売</title>
+    <title>レイノワークス | PC整理・動画管理・VRChat制作のソフトウェア</title>
     <meta name="description"
-        content="レイノワークス（Rayno Works）は、レイノが2026年10月に開業した個人事業。ソフトウェアの企画・開発および販売を手がけ、主力製品としてYouTube・ニコニコ動画・BiliBili・TikTok対応の動画ダウンローダー「Megrab Studio」（macOS / Windows / Android）を開発・販売しています。">
+        content="レイノワークスは、PCの容量不足を解消する「Yohaku」、ファイル整理を自動化する「Sortray」、動画を管理する「Megrab Studio」、ZIPの文字化けを解消する無料ツール「Hodozip」、VRChat向け「Portal Explorer」を開発・販売する個人事業です。有料ソフトは無料体験あり。">
     <link rel="canonical" href="https://ren9618.github.io/">
 
-    <!-- OGP -->
-    <meta property="og:title" content="レイノワークス | ソフトウェアの企画・開発・販売">
+    <!-- OGP（SNSシェア用） -->
+    <meta property="og:title" content="レイノワークス | PC整理・動画管理・VRChat制作のソフトウェア">
     <meta property="og:description"
-        content="ソフトウェアの企画・開発および販売。主力製品はYouTube／ニコニコ動画／BiliBili／TikTok対応の動画ダウンローダー「Megrab Studio」（macOS / Windows / Android）。">
+        content="PCの容量不足は「Yohaku」、ファイル整理は「Sortray」、動画管理は「Megrab Studio」、ZIPの文字化けは「Hodozip」、VRChat制作は「Portal Explorer」。目的から製品を探せます。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ren9618.github.io/">
     <meta property="og:image" content="https://ren9618.github.io/assets/images/megrab/ogp.webp">
     <meta property="og:site_name" content="レイノワークス">
     <meta property="og:locale" content="ja_JP">
 
-    <!-- Twitter Card -->
+    <!-- Twitter カード -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@Rayno_works">
-    <meta name="twitter:title" content="レイノワークス | ソフトウェアの企画・開発・販売">
+    <meta name="twitter:title" content="レイノワークス | PC整理・動画管理・VRChat制作のソフトウェア">
     <meta name="twitter:description"
-        content="ソフトウェアの企画・開発および販売。主力製品はmacOS / Windows / Android対応の動画ダウンローダー「Megrab Studio」。">
+        content="PCの容量不足は「Yohaku」、ファイル整理は「Sortray」、動画管理は「Megrab Studio」、ZIPの文字化けは「Hodozip」。目的から製品を探せます。">
     <meta name="twitter:image" content="https://ren9618.github.io/assets/images/megrab/ogp.webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,10 +32,42 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Audiowide&family=M+PLUS+Rounded+1c:wght@400;700&family=Zen+Kaku+Gothic+New:wght@300;400;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/style.css?v=20261213a">
+    <link rel="stylesheet" href="./assets/css/style.css?v=20261227a">
     <link rel="icon" href="./assets/images/branding/favicon.ico" type="image/x-icon">
     <link rel="icon" href="./assets/images/branding/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+
+    <!-- 構造化データ（検索エンジン向け） -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://ren9618.github.io/#organization",
+                "name": "レイノワークス",
+                "alternateName": "Rayno Works",
+                "url": "https://ren9618.github.io/",
+                "logo": "https://ren9618.github.io/assets/images/branding/logo.png",
+                "sameAs": [
+                    "https://x.com/Rayno_works",
+                    "https://github.com/Ren9618",
+                    "https://zenn.dev/ray_9618",
+                    "https://note.com/rayno_works",
+                    "https://ray9618.booth.pm/"
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://ren9618.github.io/#website",
+                "url": "https://ren9618.github.io/",
+                "name": "レイノワークス",
+                "inLanguage": "ja",
+                "publisher": { "@id": "https://ren9618.github.io/#organization" }
+            }
+        ]
+    }
+    </script>
 </head>
 
 <body>
@@ -53,6 +85,8 @@
         <nav class="nav-menu">
             <ul>
                 <li><a href="#products">PRODUCTS</a></li>
+                <li><a href="./vrchat.html">VRCHAT</a></li>
+                <li><a href="#creator-program">CREATOR</a></li>
                 <li><a href="#about">ABOUT</a></li>
                 <li><a href="#journal">JOURNAL</a></li>
                 <li><a href="#contact">CONTACT</a></li>
@@ -61,89 +95,128 @@
     </header>
 
     <main>
-        <!-- HERO -->
+        <!-- ファーストビュー -->
         <section id="home" class="hero-section">
             <div class="hero-inner">
                 <div class="hero-content">
                     <p class="hero-kicker">RAYNO WORKS</p>
                     <h1>毎日に、ちょうどいいソフトウェアを。</h1>
-                    <p class="hero-lead">ソフトウェアの企画・開発・販売を行う個人事業「レイノワークス」の公式サイト。主力製品は macOS / Windows / Android
-                        対応の動画ダウンローダー「Megrab Studio」。</p>
-                    <div>
+                    <p class="hero-lead">レイノワークスは、PCの整理・動画管理・VRChat制作を助けるソフトウェアを企画・開発・販売する個人事業です。有料ソフトは無料体験あり、無料・オープンソースのツールも公開しています。</p>
+                    <div class="hero-actions">
                         <a href="#products" class="cta-button">製品を見る</a>
+                        <a href="#creator-program" class="cta-button cta-secondary">Creator Program</a>
                     </div>
                 </div>
-                <div class="hero-product">
-                    <img class="product-shot product-shot-dark" src="./assets/images/megrab/hero-download-dark.webp"
-                        alt="Megrab Studio（Windows版）の動画ダウンロード画面" width="1264" height="711" loading="eager"
-                        decoding="async">
-                    <img class="product-shot product-shot-light" src="./assets/images/megrab/hero-download-light.webp"
-                        alt="Megrab Studio（Windows版）の動画ダウンロード画面" width="1264" height="711" loading="eager"
-                        decoding="async">
-                </div>
+
+                <!-- 目的別の導線 -->
+                <nav class="hero-purpose" aria-label="やりたいことから製品を探す">
+                    <p class="purpose-title">やりたいことから探す</p>
+                    <ul class="purpose-list">
+                        <li>
+                            <a href="#yohaku" class="purpose-card">
+                                <span class="purpose-need">PCの容量不足を解消したい</span>
+                                <span class="purpose-product">Yohaku →</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#sortray" class="purpose-card">
+                                <span class="purpose-need">ファイル整理を楽にしたい</span>
+                                <span class="purpose-product">Sortray →</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#megrab" class="purpose-card">
+                                <span class="purpose-need">動画を管理したい</span>
+                                <span class="purpose-product">Megrab Studio →</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#hodozip" class="purpose-card">
+                                <span class="purpose-need">ZIPの文字化けを解消したい</span>
+                                <span class="purpose-product">Hodozip →</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#vrchat-products" class="purpose-card">
+                                <span class="purpose-need">VRChatの改変・ワールド制作をしたい</span>
+                                <span class="purpose-product">BOOTH →</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
             </div>
         </section>
 
-        <!-- PRODUCTS -->
+        <!-- 製品紹介 -->
         <section id="products" class="content-section">
             <h2>PRODUCTS</h2>
+            <p class="section-subtitle">悩みに合う製品を、3つの区分から選べます。価格・条件は各公式ページでご確認ください。</p>
 
-            <!-- 主力（有料） -->
+            <!-- 有料ソフトウェア -->
+            <h3 class="product-group-title" id="paid-products">有料ソフトウェア</h3>
+            <p class="product-group-lead">Yohaku・Sortray・Megrab Studio は、無料で試してから購入できます。対応環境と料金を比較して選んでください。</p>
+
+            <!-- 比較表 -->
+            <p class="table-hint">← 横にスクロールして比較できます →</p>
+            <div class="price-table-wrap">
+                <table class="compare-table">
+                    <caption>有料ソフトウェアの比較（2026年12月27日時点）</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">製品</th>
+                            <th scope="col">向いている人・解決すること</th>
+                            <th scope="col">価格（税込）</th>
+                            <th scope="col">無料体験</th>
+                            <th scope="col">対応環境</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><a href="#yohaku">Yohaku（よはく）</a></th>
+                            <td>PCの容量不足を解消したい人。ゲーム名・用途ごとに容量を把握できます。</td>
+                            <td>買い切り ¥1,980</td>
+                            <td>7日間 全機能</td>
+                            <td>Windows 11 / Windows 10（2004・ビルド19041以降）</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><a href="#sortray">Sortray（ソートレイ）</a></th>
+                            <td>ファイル整理を楽にしたい人。ルールとAI提案で振り分けを自動化します。</td>
+                            <td>買い切り ¥2,480（最大3台）</td>
+                            <td>14日間 全機能</td>
+                            <td>Windows 10 / 11（64ビット）</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><a href="#megrab">Megrab Studio</a></th>
+                            <td>動画を管理したい人。保存・弾幕コメント・トリミングを1つにまとめます。</td>
+                            <td>Free ¥0 / 月額 ¥390 / 年額 ¥2,480 / 買い切り（v1系）¥5,980</td>
+                            <td>30日間 Pro機能</td>
+                            <td>macOS Sonoma 14.6以降 / Windows 10・11（64ビット）/ Android 8.0以降</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="section-note">※ Megrab Studio は2026年12月31日まで初回テスター価格（年額 ¥1,980 / 買い切り ¥4,980）があります。Yohaku・Sortray は購入後7日以内の返金に対応しています。</p>
+
             <div class="products-featured">
-                <article class="product-card featured">
+                <!-- Yohaku の製品カード -->
+                <article class="product-card featured" id="yohaku">
                     <div class="featured-main">
                         <div class="featured-copy">
-                            <span class="work-status flagship">主力製品・発売中</span>
-                            <h3>Megrab Studio</h3>
-                            <p>YouTube / ニコニコ動画 / BiliBili / TikTok
-                                対応の動画ダウンローダー。弾幕コメントの保存・焼き込み、フレーム精度トリミング、チャンネルの「動画 / ショート / ライブ」3 タブ一括取得をひとつのアプリにまとめました。2026
-                                年 11 月 6 日発売。</p>
-                            <p class="work-platform">macOS / Windows / Android — 同じライセンスで最大 3
-                                台の端末まで利用できます。</p>
+                            <span class="work-status flagship">有料・買い切り</span>
+                            <h4>Yohaku（よはく）</h4>
+                            <p class="product-target"><strong>対象:</strong> PCの容量不足を解消したい人</p>
+                            <p class="product-solve"><strong>解決すること:</strong> 「何が容量を使っているか分からない」を、フォルダ名ではなくゲーム名・用途ごとの表示で分かりやすくします。</p>
+                            <p class="work-platform">Windows 11 / Windows 10（バージョン 2004・ビルド 19041 以降）— 7日間の全機能トライアルと、購入後7日以内の無条件返金があります。買い切りライセンスは最大3台で利用できます。</p>
                             <ul class="price-list-mini" aria-label="価格">
-                                <li>Free — ¥0</li>
-                                <li>Pro 月額 — ¥390</li>
-                                <li>Pro 年額 — ¥2,480</li>
-                                <li>Pro 買い切り（v1系）— ¥5,980</li>
-                                <li>Yohaku とのバンドル（生涯版セット）— ¥6,980（初回テスター価格 ¥5,980・2026年12月31日まで）</li>
+                                <li>買い切り ¥1,980（税込）</li>
+                                <li>7日間 無料体験</li>
+                                <li>返金 7日以内</li>
                             </ul>
                             <div class="shop-links">
-                                <a href="https://megrab.mikumiku.online" target="_blank" rel="noopener"
-                                    class="shop-button">公式サイト →</a>
-                                <a href="https://megrab.mikumiku.online" target="_blank" rel="noopener"
-                                    class="shop-button github-button">フィードバック・サポート</a>
-                                <a href="https://apps.microsoft.com/detail/9NKM89WHR53V" target="_blank" rel="noopener"
-                                    class="shop-button">Microsoft Store</a>
-                            </div>
-                        </div>
-                        <div class="featured-shot">
-                            <img class="product-shot product-shot-dark"
-                                src="./assets/images/megrab/hero-download-dark.webp"
-                                alt="Megrab Studio（Windows版）の動画ダウンロード画面" width="1264" height="711" loading="lazy"
-                                decoding="async">
-                            <img class="product-shot product-shot-light"
-                                src="./assets/images/megrab/hero-download-light.webp"
-                                alt="Megrab Studio（Windows版）の動画ダウンロード画面" width="1264" height="711" loading="lazy"
-                                decoding="async">
-                        </div>
-                    </div>
-                </article>
-
-                <article class="product-card featured">
-                    <div class="featured-main">
-                        <div class="featured-copy">
-                            <span class="work-status flagship">発売中</span>
-                            <h3>Yohaku（よはく）</h3>
-                            <p>Windows 向けのディスク容量ビューアー。複数ドライブを横断して、フォルダ名ではなく「ゲーム名・用途」単位で容量を可視化します。Steam / Epic /
-                                GOG / Riot などのランチャー情報からゲーム名を解決し、システムファイルは既定で分離・除外。2026 年 11 月 9 日発売。</p>
-                            <p class="work-platform">Windows — 7 日間の全機能トライアルと、購入後 7 日間の無条件返金があります。</p>
-                            <ul class="price-list-mini" aria-label="価格">
-                                <li>買い切り（v1.x 系）— ¥1,980</li>
-                                <li>7 日間無料トライアル</li>
-                            </ul>
-                            <div class="shop-links">
+                                <a href="https://github.com/Ren9618/Yohaku/releases/latest/download/Yohaku-Setup.exe" target="_blank" rel="noopener"
+                                    class="shop-button">無料で試す →</a>
                                 <a href="https://ren9618.github.io/Yohaku/" target="_blank" rel="noopener"
-                                    class="shop-button">公式サイト →</a>
+                                    class="shop-button buy-button">購入する・公式サイト →</a>
                                 <a href="https://github.com/Ren9618/Yohaku" target="_blank" rel="noopener"
                                     class="shop-button github-button">GitHub</a>
                                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfSuPLTinqExS61uuCoh1453_3kNF-ksdr_sGwVtQI4NySszA/viewform"
@@ -160,20 +233,25 @@
                     </div>
                 </article>
 
-                <article class="product-card featured">
+                <!-- Sortray の製品カード -->
+                <article class="product-card featured" id="sortray">
                     <div class="featured-main">
                         <div class="featured-copy">
-                            <span class="work-status flagship">発売中</span>
-                            <h3>Sortray（ソートレイ）</h3>
-                            <p>Windows の散らかったフォルダを整理する、トレイ常駐のファイル振り分けソフト。フォルダ構成をもとに AI が振り分けプランを提案します。移動前にプレビューで確認でき、移動後は履歴から元に戻せます。</p>
+                            <span class="work-status flagship">有料・買い切り</span>
+                            <h4>Sortray（ソートレイ）</h4>
+                            <p class="product-target"><strong>対象:</strong> 散らかったフォルダの整理を楽にしたい人</p>
+                            <p class="product-solve"><strong>解決すること:</strong> 監視フォルダのファイルをルールで自動振り分け。たまったファイルもAIの提案をプレビューしてから一括整理でき、移動後は履歴から元に戻せます。</p>
+                            <p class="work-platform">Windows 10 / 11（64ビット）— 14日間の無料体験中は全機能を利用できます。終了後は無料制限版に切り替わります。購入後7日以内の返金に対応しています。買い切りライセンスは最大3台で利用できます。</p>
                             <ul class="price-list-mini" aria-label="価格と利用条件">
-                                <li>買い切り ¥2,480（最大3台）</li>
-                                <li>14日間無料体験</li>
-                                <li>7日以内全額返金</li>
+                                <li>買い切り ¥2,480（税込・最大3台）</li>
+                                <li>14日間 無料体験</li>
+                                <li>返金 7日以内</li>
                             </ul>
                             <div class="shop-links">
+                                <a href="https://sortray.mikumiku.online/download/Sortray-Setup.exe" target="_blank" rel="noopener"
+                                    class="shop-button">無料で試す →</a>
                                 <a href="https://sortray.mikumiku.online/" target="_blank" rel="noopener"
-                                    class="shop-button">公式サイト →</a>
+                                    class="shop-button buy-button">購入する・公式サイト →</a>
                                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSf3CgDPptinLyC-whz1uBNtEs25eGp6mT_kdeNJnhP6e8F-uQ/viewform"
                                     target="_blank" rel="noopener" class="shop-button github-button">フィードバック</a>
                                 <a href="https://apps.microsoft.com/detail/9NGSQXMHMPZG" target="_blank" rel="noopener"
@@ -188,20 +266,110 @@
                     </div>
                 </article>
 
-                <article class="product-card featured">
+                <!-- Megrab Studio の製品カード -->
+                <article class="product-card featured" id="megrab">
                     <div class="featured-main">
                         <div class="featured-copy">
-                            <span class="work-status flagship">発売中</span>
-                            <h3>Portal Explorer</h3>
-                            <p>VRChat ワールドに置くだけで使えるワールドポータルブラウザ（Prefab）。約2,800件のワールドを検索・カテゴリ・対応機種で絞り込み、その場にポータルを設置できます。Full / Medium / Pocket の3サイズ、お気に入り・履歴、日英対応。PC / Quest / Mobile 対応。</p>
-                            <ul class="price-list-mini" aria-label="価格と利用条件">
-                                <li>買い切り ¥1,980</li>
-                                <li>Prefab＋サンプルシーン3種</li>
-                                <li>VN3ライセンス（商用可・改変可）</li>
+                            <span class="work-status flagship">有料・サブスク / 買い切り</span>
+                            <h4>Megrab Studio</h4>
+                            <p class="product-target"><strong>対象:</strong> 動画をダウンロードして保存・整理したい人</p>
+                            <p class="product-solve"><strong>解決すること:</strong> YouTube / ニコニコ動画 / BiliBili / TikTok の動画保存、弾幕コメントの保存・焼き込み、フレーム精度トリミング、チャンネルの3タブ一括取得を1つのアプリにまとめます。</p>
+                            <p class="work-platform">macOS Sonoma 14.6以降 / Windows 10・11（64ビット）/ Android 8.0以降 — 新規ユーザーは30日間Pro機能を無料で体験できます。Freeプランは¥0でクレジットカード登録不要。有償ライセンスは最大3台まで、購入後7日以内の返金に対応しています。</p>
+                            <ul class="price-list-mini" aria-label="価格">
+                                <li>Free ¥0</li>
+                                <li>Pro 月額 ¥390</li>
+                                <li>Pro 年額 ¥2,480</li>
+                                <li>Pro 買い切り（v1系）¥5,980</li>
+                                <li>初回テスター価格: 年額 ¥1,980 / 買い切り ¥4,980（2026年12月31日まで）</li>
+                                <li>Yohaku とのセット（買い切り）¥6,980（初回テスター価格 ¥5,980・2026年12月31日まで）</li>
                             </ul>
                             <div class="shop-links">
+                                <a href="https://megrab.mikumiku.online/download/" target="_blank" rel="noopener"
+                                    class="shop-button">無料で試す →</a>
+                                <a href="https://megrab.mikumiku.online/pricing/" target="_blank" rel="noopener"
+                                    class="shop-button buy-button">購入する・料金プラン →</a>
+                                <a href="https://megrab.mikumiku.online" target="_blank" rel="noopener"
+                                    class="shop-button">公式サイト →</a>
+                                <a href="https://apps.microsoft.com/detail/9NKM89WHR53V" target="_blank" rel="noopener"
+                                    class="shop-button">Microsoft Store</a>
+                            </div>
+                        </div>
+                        <div class="featured-shot">
+                            <img class="product-shot product-shot-dark"
+                                src="./assets/images/megrab/hero-download-dark.webp"
+                                alt="Megrab Studio（Windows版）の動画ダウンロード画面" width="1264" height="711" loading="lazy"
+                                decoding="async">
+                            <img class="product-shot product-shot-light"
+                                src="./assets/images/megrab/hero-download-light.webp"
+                                alt="Megrab Studio（Windows版）の動画ダウンロード画面" width="1264" height="711" loading="lazy"
+                                decoding="async">
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- VRChat 関連 -->
+            <h3 class="product-group-title" id="vrchat-products">VRChat 関連（BOOTH）</h3>
+            <p class="product-group-lead">VRChat ワールド用ギミックとワールドを BOOTH で頒布しています。無料の Lite 版・雨のち晴れギミックから試して、必要なら有料の Portal Explorer へ進めます。<a href="https://ray9618.booth.pm/" target="_blank" rel="noopener">BOOTH ショップ「レイノワークス」を見る →</a></p>
+
+            <div class="products-vrchat">
+                <!-- Portal Explorer Lite の製品カード -->
+                <article class="product-card vrchat-card">
+                    <span class="work-status free">無料・BOOTH</span>
+                    <h4>Portal Explorer Lite</h4>
+                    <p class="product-target"><strong>対象:</strong> VRChat ワールドに「次のワールドどこ行く？」を決めるランダムポータルを置きたい人</p>
+                    <p>ボタンを押すだけで、厳選した300件のワールドからランダムに行き先を選び、その場にポータルを開くギミックです。インスタンス内の全員で同じポータルを見られます。ログイン不要・追加ツール不要。無料版（¥0）と支援版（¥300）の内容は同じです。</p>
+                    <p class="work-platform">Unity 2022.3.22f1 / VRChat SDK - Worlds 3.10.7 / TextMeshPro Essentials。検索・一覧・お気に入り・約2,800件のワールドから選びたい場合は、有料版 Portal Explorer が便利です。</p>
+                    <ul class="price-list-mini" aria-label="価格">
+                        <li>無料版 ¥0</li>
+                        <li>支援版 ¥300</li>
+                        <li>VN3ライセンス（商用可・改変可）</li>
+                    </ul>
+                    <div class="shop-links">
+                        <a href="https://ray9618.booth.pm/items/9520739" target="_blank" rel="noopener"
+                            class="shop-button booth-button">BOOTHで見る（無料） →</a>
+                        <a href="#portal-explorer" class="shop-button">有料版 Portal Explorer と比較 →</a>
+                    </div>
+                </article>
+
+                <!-- 雨のち晴れギミックの製品カード -->
+                <article class="product-card vrchat-card">
+                    <span class="work-status free">無料・BOOTH</span>
+                    <h4>雨のち晴れギミック</h4>
+                    <p class="product-target"><strong>対象:</strong> アバターの周りの天気を切り替えたい人</p>
+                    <p>頭上の雲で、アバターのまわりの天気を切り替える VRChat 向けギミックです。Expression Menu から雨・雷雨・晴れ・曇り・雪・OFF を選べ、雨の強さや雲・太陽の大きさも調整できます。無料版（¥0）と支援版（¥300）の内容は同じです。</p>
+                    <p class="work-platform">確認環境: Unity 2022.3.22f1 / VRCSDK Avatars 3.10.7 / Modular Avatar 1.20.1 / NDMF 1.15.4。PC版での利用を推奨しています。</p>
+                    <ul class="price-list-mini" aria-label="価格">
+                        <li>無料版 ¥0</li>
+                        <li>支援版 ¥300</li>
+                        <li>VN3ライセンス</li>
+                    </ul>
+                    <div class="shop-links">
+                        <a href="https://ray9618.booth.pm/items/9457220" target="_blank" rel="noopener"
+                            class="shop-button booth-button">BOOTHで見る（無料） →</a>
+                    </div>
+                </article>
+
+                <!-- Portal Explorer の製品カード -->
+                <article class="product-card featured vrchat-card" id="portal-explorer">
+                    <div class="featured-main">
+                        <div class="featured-copy">
+                            <span class="work-status flagship">有料・BOOTH</span>
+                            <h4>Portal Explorer</h4>
+                            <p class="product-target"><strong>対象:</strong> VRChat ワールドに、ワールドを検索してその場でポータルを開けるブラウザ型ギミックを置きたい人</p>
+                            <p class="product-solve"><strong>解決すること:</strong> 約2,800件の公開ワールドを、名前・作者・カテゴリ・説明文で検索し、対応機種で絞り込んで、その場にポータルを設置できます。Full / Medium / Pocket の3サイズ、お気に入り・履歴、日英対応。好きなワールドを追加できる WIDD も同梱します。</p>
+                            <p class="work-platform">Unity 2022.3.22f1 / VRChat SDK - Worlds 3.10.7 / TextMeshPro Essentials。VN3ライセンス（商用可・改変可）。</p>
+                            <ul class="price-list-mini" aria-label="価格">
+                                <li>通常版 定価 ¥1,980〜（税込）</li>
+                                <li>支援版あり</li>
+                                <li>Prefab＋サンプルシーン3種＋WIDD</li>
+                            </ul>
+                            <p class="section-note">※ BOOTH でセールを実施している場合があります。価格は BOOTH の商品ページでご確認ください。</p>
+                            <div class="shop-links">
                                 <a href="https://ray9618.booth.pm/items/9400091" target="_blank" rel="noopener"
-                                    class="shop-button">BOOTHで見る →</a>
+                                    class="shop-button booth-button">BOOTHで見る・購入する →</a>
+                                <a href="https://vrchat.com/home/world/wrld_39aff5b4-1e64-43c4-8715-cfbc26dc5fd6" target="_blank" rel="noopener"
+                                    class="shop-button">デモワールドを試す →</a>
                             </div>
                         </div>
                         <div class="featured-shot">
@@ -211,14 +379,13 @@
                         </div>
                     </div>
                 </article>
-            </div>
 
-            <!-- 無料・OSS -->
-            <div class="products-free">
-                <article class="product-card">
+                <!-- レイジーアリーナの製品カード -->
+                <article class="product-card vrchat-card">
                     <span class="work-status free">無料・Community Labs公開中</span>
-                    <h3>レイジーアリーナ / RAGE ARENA</h3>
-                    <p>ハンマーで何でも壊してストレス発散する VRChat 破壊ワールド。スコアアタック、1分無双、ランキングに対応し、無料で遊べます。PC / Quest / Mobile 対応。2026 年 12 月 13 日に Community Labs で公開しました。感想・不具合のフィードバック募集中です。</p>
+                    <h4>レイジーアリーナ / RAGE ARENA</h4>
+                    <p class="product-target"><strong>対象:</strong> VRChat で手軽にストレス発散したい人</p>
+                    <p>ハンマーで何でも壊してストレス発散する VRChat 破壊ワールド。スコアアタック、1分無双、ランキングに対応し、無料で遊べます。PC / Quest / Mobile 対応。2026年12月13日に Community Labs で公開しました。</p>
                     <div class="featured-shot">
                         <img class="product-shot" src="./assets/images/rage-arena/world-thumbnail.webp"
                             alt="レイジーアリーナ / RAGE ARENA のキービジュアル" width="2336" height="1752"
@@ -231,14 +398,45 @@
                             target="_blank" rel="noopener" class="shop-button github-button">フィードバック</a>
                     </div>
                 </article>
+            </div>
 
-                <article class="product-card">
+            <!-- デモワールド -->
+            <div class="demo-worlds">
+                <h4>VRChat デモワールド・公開ワールド</h4>
+                <ul>
+                    <li>
+                        <span class="demo-name">レイノ。のぽーたるわーるど！</span>
+                        <span class="demo-desc">Portal Explorer を設置したデモワールド</span>
+                        <a href="https://vrchat.com/home/world/wrld_39aff5b4-1e64-43c4-8715-cfbc26dc5fd6" target="_blank" rel="noopener">ワールドへ →</a>
+                    </li>
+                    <li>
+                        <span class="demo-name">0秒でV睡できるワールド</span>
+                        <span class="demo-desc">7,000 Visits を達成したワールド</span>
+                        <a href="https://vrchat.com/home/world/wrld_2dc4d31a-37fe-41a5-b888-39402b844837/info" target="_blank" rel="noopener">ワールドへ →</a>
+                    </li>
+                    <li>
+                        <span class="demo-name">レイジーアリーナ / RAGE ARENA</span>
+                        <span class="demo-desc">Community Labs 公開中の破壊ワールド</span>
+                        <a href="https://vrchat.com/home/content/worlds/wrld_245be650-0696-4bdc-9b77-30e8b2a6ce5e/" target="_blank" rel="noopener">ワールドへ →</a>
+                    </li>
+                </ul>
+                <p class="demo-more"><a href="./vrchat.html">VRChat での活動を見る →</a></p>
+            </div>
+
+            <!-- 無料・OSS -->
+            <h3 class="product-group-title" id="free-products">無料・オープンソース</h3>
+            <p class="product-group-lead">無料で使えるツールとオープンソースのソフトウェアです。</p>
+
+            <div class="products-free">
+                <article class="product-card" id="hodozip">
                     <span class="work-status free">無料・OSS</span>
-                    <h3>Hodozip</h3>
-                    <p>Windows 向けのアーカイブ解凍・圧縮ソフト。ダブルクリックでその場に解凍する往年のアーカイバ風の操作感で、解凍は 13 形式に対応。ZIP / 7z
-                        の作成（ZIP は AES パスワード対応）と、管理者権限が不要なユーザー単位インストーラー、GitHub Releases を確認する自動アップデートを備えています。文字化け対策あり。通常の解凍・圧縮では通信せず、アップデート確認時のみ GitHub
-                        へ接続します（設定で無効化可能）。テレメトリなし・広告なし。MIT ライセンス。</p>
+                    <h4>Hodozip</h4>
+                    <p class="product-target"><strong>対象:</strong> ZIPの文字化けを解消したい人・Windowsでアーカイブを素早く解凍したい人</p>
+                    <p class="product-solve"><strong>解決すること:</strong> ZIP内のファイル名を UTF-8 / Shift_JIS / GBK で自動判定し、文字化けさせずに展開します。ダブルクリックでその場に解凍する操作感はそのまま、ZIP / 7z の圧縮にも対応です。</p>
+                    <p class="work-platform">Windows 10（バージョン 19041 以降）/ Windows 11 — 解凍は13形式に対応。ZIP は AES パスワード対応。テレメトリなし・広告なし。MIT ライセンス。</p>
                     <div class="shop-links">
+                        <a href="https://github.com/Ren9618/Hodozip/releases/latest" target="_blank" rel="noopener"
+                            class="shop-button">無料ダウンロード →</a>
                         <a href="https://ren9618.github.io/Hodozip/" target="_blank" rel="noopener"
                             class="shop-button">公式サイト →</a>
                         <a href="https://github.com/Ren9618/Hodozip" target="_blank" rel="noopener"
@@ -250,15 +448,14 @@
                     </div>
                 </article>
 
-                <article class="product-card">
+                <article class="product-card" id="macutl">
                     <span class="work-status free">無料・OSS</span>
-                    <h3>MacUtl</h3>
-                    <p>AviUtl 風の動画編集ソフト「NeoUtl」を macOS に移植した非公式フォーク。プレビュー／タイムライン／プロパティを 1
-                        つのウィンドウに集約したレイアウトで、日本語 IME に対応しています。2026 年 11 月 12 日公開。対応環境は macOS 27.0
-                        以降・Apple Silicon のみ。ベースの NeoUtl がプレアルファ版のため、発展途上のソフトです。AGPL-3.0 ライセンス。</p>
+                    <h4>MacUtl</h4>
+                    <p class="product-target"><strong>対象:</strong> macOS で AviUtl 風の動画編集ソフトを使いたい人</p>
+                    <p>AviUtl 風の動画編集ソフト「NeoUtl」を macOS に移植した非公式フォーク。プレビュー／タイムライン／プロパティを1つのウィンドウに集約したレイアウトで、日本語 IME に対応しています。2026年11月12日公開。対応環境は macOS 27.0 以降・Apple Silicon のみ。ベースの NeoUtl がプレアルファ版のため、発展途上のソフトです。AGPL-3.0 ライセンス。</p>
                     <div class="featured-shot">
                         <img class="product-shot" src="./assets/images/macutl/macutl-main.webp"
-                            alt="MacUtl のメイン画面（プレビュー・プロパティ・タイムラインを 1 つのウィンドウに集約）"
+                            alt="MacUtl のメイン画面（プレビュー・プロパティ・タイムラインを1つのウィンドウに集約）"
                             width="2144" height="1568" loading="lazy" decoding="async">
                     </div>
                     <div class="shop-links">
@@ -271,6 +468,7 @@
             </div>
 
             <!-- その他 -->
+            <h4 class="other-products-title">その他のツール</h4>
             <ul class="products-list">
                 <li>
                     <span class="list-name">Nagara（ながら）</span>
@@ -288,21 +486,21 @@
                 </li>
                 <li>
                     <span class="list-name">AI 依存度チェッカー</span>
-                    <span class="list-desc">AI ツールとの付き合い方を 10 の質問で診断する無料の Web ツール。結果は 4 段階のランクで表示され、そのままシェアできます。</span>
+                    <span class="list-desc">AI ツールとの付き合い方を10の質問で診断する無料の Web ツール。結果は4段階のランクで表示され、そのままシェアできます。</span>
                     <a href="https://check.mikumiku.online" target="_blank" rel="noopener"
                         class="list-link">使ってみる →</a>
                 </li>
                 <li>
                     <span class="list-name">Windhawk 向け Mod</span>
                     <span class="list-desc">タスクバーの表示領域を確保する Mod『Taskbar Margin』を開発し、Windhawk 公式 Mod
-                        リポジトリへ統合。2026 年 11 月 12 日に v1.1 へのカタログ更新もマージされています。関連知見は Zenn で公開。</span>
+                        リポジトリへ統合。2026年11月12日に v1.1 へのカタログ更新もマージされています。関連知見は Zenn で公開。</span>
                     <a href="https://github.com/Ren9618" target="_blank" rel="noopener"
                         class="list-link">GitHub →</a>
                 </li>
             </ul>
         </section>
 
-        <!-- NEWS -->
+        <!-- お知らせ -->
         <section id="news" class="content-section">
             <h2>NEWS</h2>
             <div class="news-list">
@@ -337,17 +535,17 @@
             </div>
         </section>
 
-        <!-- ABOUT -->
+        <!-- レイノワークスについて -->
         <section id="about" class="content-section">
             <h2>ABOUT</h2>
             <div class="about-header">
                 <h3 class="about-name">レイノワークス<span class="about-name-en">Rayno Works</span></h3>
-                <p class="about-title">個人事業主 — 2026 年 10 月 25 日開業</p>
+                <p class="about-title">個人事業主 — 2026年10月25日開業</p>
                 <p class="about-tagline">ソフトウェアの企画・開発および販売</p>
             </div>
 
             <div class="about-content">
-                <p>主力製品の動画ダウンローダー「Megrab Studio」をはじめ、macOS / Windows / Android 向けのソフトウェアを自ら企画・開発し、販売・運用まで行っています。</p>
+                <p>PCの整理・動画管理・VRChat制作を助けるソフトウェアを企画・開発し、販売・運用まで行っています。有料ソフトの「Yohaku」「Sortray」「Megrab Studio」、VRChat向けの「Portal Explorer」、無料・オープンソースの「Hodozip」などを展開しています。</p>
                 <p>開発スタイルは、課題の言語化と AI エージェントの活用。仕様の決定・要件定義・検収を本人が担い、実装を AI
                     エージェントと協働で進めています。開発体制については <a href="https://zenn.dev/ray_9618/articles/f7884033741464"
                         target="_blank" rel="noopener">Zenn の記事</a>で公開しています。</p>
@@ -368,13 +566,13 @@
                     <li><a href="https://github.com/Ren9618" target="_blank" rel="noopener">GitHub（@Ren9618）</a><span
                             class="link-note"> — オープンソース・開発リポジトリ</span></li>
                     <li><a href="https://zenn.dev/ray_9618" target="_blank" rel="noopener">Zenn（@ray_9618）</a><span
-                            class="link-note"> — 開発記事を週 2 本ペースで公開中</span></li>
+                            class="link-note"> — 開発記事を週2本ペースで公開中</span></li>
                     <li><a href="https://note.com/rayno_works" target="_blank" rel="noopener">公式 note（@rayno_works）</a><span
                             class="link-note"> — 製品のお知らせ・開発の裏側</span></li>
                     <li><a href="https://www.youtube.com/@RaynoNetLab" target="_blank" rel="noopener">YouTube「レイノのネット考古学」</a><span
-                            class="link-note"> — 昔のネット文化と伝説のマルウェアを解説する動画を毎日 20:00 に投稿</span></li>
+                            class="link-note"> — 昔のネット文化と伝説のマルウェアを解説する動画を毎日20:00に投稿</span></li>
                     <li><a href="https://www.youtube.com/@RaynoShikumi" target="_blank" rel="noopener">YouTube「レイノの仕組みラボ」</a><span
-                            class="link-note"> — 見えない仕組みを 3D で解剖する動画チャンネル</span></li>
+                            class="link-note"> — 見えない仕組みを3Dで解剖する動画チャンネル</span></li>
                     <li><a href="https://www.youtube.com/@RaynoWorks" target="_blank" rel="noopener">YouTube「レイノワークス」</a><span
                             class="link-note"> — 製品の紹介と Shorts</span></li>
                     <li><a href="https://www.tiktok.com/@rayno_works" target="_blank" rel="noopener">TikTok（@rayno_works）</a><span
@@ -385,7 +583,7 @@
             </div>
         </section>
 
-        <!-- JOURNAL -->
+        <!-- 発信メディア -->
         <section id="journal" class="content-section">
             <h2>JOURNAL</h2>
             <div class="journal-grid">
@@ -398,7 +596,7 @@
                 <a href="https://zenn.dev/ray_9618" target="_blank" rel="noopener" class="journal-card">
                     <span class="journal-label">Zenn</span>
                     <h3>zenn.dev/ray_9618</h3>
-                    <p>開発記事を週 2 本ペースで公開中。開発スタイルや障害解析の知見も。</p>
+                    <p>開発記事を週2本ペースで公開中。開発スタイルや障害解析の知見も。</p>
                     <span class="journal-more">Zenn を見る →</span>
                 </a>
             </div>
@@ -406,36 +604,42 @@
                     target="_blank" rel="noopener">Coconala — AIエージェント運用テンプレート集（¥1,000）</a></p>
         </section>
 
-        <!-- CREATOR PROGRAM -->
+        <!-- Creator Program（レビュー用ライセンス） -->
         <section id="creator-program" class="content-section">
             <h2>CREATOR PROGRAM</h2>
+            <p class="section-subtitle">レビュー用ライセンスの無償提供</p>
 
             <div class="about-content">
                 <p><strong>あなたの視点で、私たちの製品を紹介しませんか？</strong></p>
                 <p>レイノワークスでは、製品をご紹介いただける動画投稿者・ブロガー・メディア関係者の方へ、レビュー用の買い切りライセンスを無償提供しています。</p>
-                <p>実際に製品をご利用いただき、率直な感想や使用感をお伝えください。肯定的な評価を求めることはありません。低評価や改善点の指摘も歓迎します。</p>
+                <p>実際に製品をご利用いただき、率直な感想や使用感をお伝えください。<strong>肯定的な評価を求めることはありません。</strong>低評価や改善点の指摘も歓迎します。</p>
             </div>
 
-            <div class="about-links">
-                <h4>対象製品</h4>
-                <ul>
-                    <li>Megrab Studio 生涯版（通常5,980円）</li>
-                    <li>Yohaku 買い切り版（通常1,980円）</li>
-                    <li>Sortray 買い切り版（通常2,480円）</li>
-                </ul>
-            </div>
-
-            <div class="about-philosophy">
-                <h4>対象メディア</h4>
-                <p>YouTube / ニコニコ動画 / X / note / ブログ / その他Webメディア</p>
-            </div>
-
-            <div class="about-content">
-                <p>チャンネル登録者数やフォロワー数にかかわらず、ご応募いただけます。</p>
-                <p>※提供には簡単な審査がございます。<br>
-                    ※掲載時には、製品の無償提供を受けた旨（PR表記）を明記してください。<br>
-                    ※提供コードの転売・譲渡は禁止です。<br>
-                    ※公開の目安は、提供から30日以内です。</p>
+            <div class="creator-info-grid">
+                <div class="info-card">
+                    <h3>対象製品</h3>
+                    <ul>
+                        <li>Megrab Studio 生涯版（通常 ¥5,980・買い切り）</li>
+                        <li>Yohaku 買い切り版（通常 ¥1,980）</li>
+                        <li>Sortray 買い切り版（通常 ¥2,480）</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>応募条件・掲載ルール</h3>
+                    <ul>
+                        <li>チャンネル登録者数やフォロワー数にかかわらず、ご応募いただけます。</li>
+                        <li>提供には簡単な審査がございます。</li>
+                        <li>掲載時には、製品の無償提供を受けた旨（PR表記）を明記してください。</li>
+                        <li>提供コードの転売・譲渡は禁止です。</li>
+                        <li>公開の目安は、提供から30日以内です。</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>対象メディア</h3>
+                    <ul>
+                        <li>YouTube / ニコニコ動画 / X / note / ブログ / その他 Web メディア</li>
+                    </ul>
+                </div>
             </div>
 
             <div class="contact-links">
@@ -444,7 +648,7 @@
             </div>
         </section>
 
-        <!-- CONTACT -->
+        <!-- お問い合わせ -->
         <section id="contact" class="content-section">
             <h2>CONTACT</h2>
 
@@ -462,23 +666,24 @@
 
             <p class="contact-note">※ お問い合わせはメールでの受付です。非同期での対応のため、内容によっては返信までお時間をいただく場合があります。</p>
             <p class="contact-note">※ 製品の不具合・サポートは、PRODUCTS の各カードにあるフィードバック窓口（Megrab Studio = 公式サイト / Yohaku・Sortray・Hodozip =
-                専用フォーム / MacUtl = GitHub Issues / Portal Explorer = BOOTH）をご利用ください。</p>
+                専用フォーム / MacUtl = GitHub Issues / Portal Explorer・Portal Explorer Lite・雨のち晴れギミック = BOOTH メッセージ）をご利用ください。</p>
 
             <div class="faq-block">
                 <h3>FAQ</h3>
 
                 <details class="faq-item">
                     <summary>どのようなソフトウェアを開発していますか？</summary>
-                    <p>主力製品は YouTube / ニコニコ動画 / BiliBili / TikTok に対応する動画ダウンローダー「Megrab
-                        Studio」（macOS / Windows / Android）と、Windows 向けディスク容量ビューアー「Yohaku（よはく）」、ファイル振り分けソフト「Sortray（ソートレイ）」、VRChat 向けワールドポータルブラウザ「Portal Explorer」です。このほか、Windows
-                        向けのアーカイブ解凍・圧縮ソフト「Hodozip」など無料・オープンソースのツールも公開しています。詳しくは<a href="#products">PRODUCTS</a>をご覧ください。</p>
+                    <p>PCの容量不足を解消する「Yohaku」、ファイル整理を自動化する「Sortray」、動画を管理する「Megrab Studio」、VRChat 向けの「Portal Explorer」などの有料ソフトウェアと、Windows 向けアーカイブ解凍・圧縮ソフト「Hodozip」などの無料・オープンソースのツールを公開しています。詳しくは<a href="#products">PRODUCTS</a>をご覧ください。</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>無料で試せる製品はありますか？</summary>
+                    <p>Yohaku は7日間、Sortray は14日間、Megrab Studio は30日間（Pro機能）、それぞれ無料でお試しいただけます。Hodozip・MacUtl などの無料ツールはそのままご利用いただけます。</p>
                 </details>
 
                 <details class="faq-item">
                     <summary>Megrab Studio はどこで購入できますか？</summary>
-                    <p><a href="https://megrab.mikumiku.online" target="_blank" rel="noopener">公式サイト</a>からご購入いただけます。Free
-                        プラン（¥0）のほか、Pro は月額 ¥390・年額 ¥2,480・買い切り（v1系）¥5,980
-                        の3つの提供形態があります。購入方法・30 日間の無償体験・返金ポリシーの詳細は公式サイトをご確認ください。</p>
+                    <p><a href="https://megrab.mikumiku.online/pricing/" target="_blank" rel="noopener">料金プランページ</a>からご購入いただけます。Free プラン（¥0）のほか、Pro は月額 ¥390・年額 ¥2,480・買い切り（v1系）¥5,980 の3つの提供形態があります。2026年12月31日までは初回テスター価格（年額 ¥1,980・買い切り ¥4,980）があります。30日間の無料体験・返金ポリシーの詳細は公式サイトをご確認ください。</p>
                 </details>
 
                 <details class="faq-item">
@@ -491,7 +696,7 @@
         </section>
     </main>
 
-    <!-- Lightbox Overlay -->
+    <!-- 画像拡大表示（ライトボックス） -->
     <div class="lightbox-overlay" id="lightbox">
         <img src="" alt="拡大画像" id="lightbox-img">
     </div>
@@ -515,6 +720,7 @@
         <div class="footer-nav">
             <ul>
                 <li><a href="./vrchat.html">VRChat 活動</a></li>
+                <li><a href="#vrchat-products">VRChat 関連製品</a></li>
                 <li><a href="#creator-program">Creator Program</a></li>
                 <li><a href="./privacy-policy.html">プライバシーポリシー</a></li>
                 <li><a href="./terms-of-service.html">利用規約</a></li>
@@ -528,6 +734,7 @@
                 の商標です。Megrab Studio はこれらの企業・サービス提供者と提携・公認・後援関係にありません。</p>
             <p>「Steam」は Valve Corporation の商標、「Epic Games」は Epic Games, Inc. の商標、「GOG」は GOG sp. z o.o.
                 の商標、「Riot Games」は Riot Games, Inc. の商標です。Yohaku はこれらの企業・サービス提供者と提携・公認・後援関係にありません。</p>
+            <p>Portal Explorer、Portal Explorer Lite、雨のち晴れギミック、および同梱の WIDD は、レイノワークスが独自に開発した非公式ツールです。VRChat, Inc. の公認、提携、推奨を受けたものではありません。</p>
         </div>
 
         <img src="./assets/images/branding/rayno-symbol.svg" alt="" class="footer-symbol">

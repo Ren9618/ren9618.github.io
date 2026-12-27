@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Smooth scroll for anchor links
+    // アンカーリンクのスムーズスクロール
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const target = document.querySelector(this.getAttribute('href'));
@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Mobile Menu Toggle
+    // モバイルメニューの開閉
     const menuToggle = document.querySelector('#mobile-menu');
     const navMenu = document.querySelector('.nav-menu');
     const navLinks = document.querySelectorAll('.nav-menu a');
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Theme Toggle
+    // テーマ切り替え
     const themeToggle = document.querySelector('#theme-toggle');
     const root = document.documentElement;
 
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Lightbox for Work Gallery
+    // 作品ギャラリーの画像拡大表示
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const thumbnails = document.querySelectorAll('.work-thumbnail');
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Avatar Animation System（VRChat ページのみ）
+    // アバターアニメーション（VRChat ページのみ）
     const avatarContainer = document.querySelector('#avatar-container');
     const avatarBase = document.querySelector('#avatar-base');
     const avatarMotion1 = document.querySelector('#avatar-motion-1');
@@ -208,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateHeader() {
         const currentScrollY = window.scrollY;
-        const isMobile = window.innerWidth <= 768;
+        const isMobile = window.innerWidth <= 900;
 
         if (isMobile && currentScrollY > 100) {
             if (currentScrollY > lastScrollY) {

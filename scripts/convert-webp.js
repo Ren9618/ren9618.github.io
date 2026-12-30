@@ -18,7 +18,7 @@ console.log(`${files.length} 個の画像を処理中...`);
 // 各ファイルを変換
 const conversions = files.map(file => {
     const ext = path.extname(file);
-    const output = file.replace(ext, '.webp');
+    const output = file.slice(0, -ext.length) + '.webp';
 
     // WebPが既に存在する場合、更新日時を比較
     if (fs.existsSync(output)) {
@@ -26,7 +26,7 @@ const conversions = files.map(file => {
         const destStat = fs.statSync(output);
 
         // 元画像がWebPより古い場合はスキップ
-        if (srcStat.mtime <= destStat.mtime) {
+        if (destStat.isFile() && destStat.size > 0 && srcStat.mtimeMs <= destStat.mtimeMs) {
             console.log(`スキップ: ${file} - 変更なし`);
             return Promise.resolve();
         }
@@ -38,14 +38,15 @@ const conversions = files.map(file => {
     return sharp(file)
         .webp({ quality: 80 })
         .toFile(output)
-        .then(() => console.log(`完了: ${output}`))
-        .catch(err => console.error(`エラー (${file}):`, err));
+        .then(() => console.log(`完了: ${output}`));
 });
 
-// すべての変換が完了するまで待機
-Promise.all(conversions)
-    .then(() => console.log('すべての変換が完了しました'))
-    .catch(err => {
-        console.error('変換中にエラーが発生しました:', err);
-        process.exit(1);
+Promise.allSettled(conversions).then(results => {
+    results.forEach((result, index) => {
+        if (result.status === 'rejected') {
+            console.error('画像の変換に失敗しました:', files[index], result.reason);
+            process.exitCode = 1;
+        }
     });
+    if (!process.exitCode) console.log('すべての変換が完了しました');
+});

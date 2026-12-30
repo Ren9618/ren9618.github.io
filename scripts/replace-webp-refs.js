@@ -1,5 +1,4 @@
 const fs = require('fs');
-const path = require('path');
 const { globSync } = require('glob');
 
 // HTMLファイル、CSSファイル、JSファイルを検索
@@ -26,9 +25,13 @@ files.forEach(file => {
     const content = fs.readFileSync(file, 'utf8');
     let replacements = 0;
 
-    const newContent = content.replace(imagePattern, (match, basePath, ext) => {
-        // SVGはスキップ（正規表現で除外済みだが念のため）
-        if (ext.toLowerCase() === 'svg') return match;
+    const newContent = content.replace(imagePattern, (match, basePath) => {
+        // 単独実行時も、未生成や古いファイルには参照を切り替えない。
+        const output = fs.statSync(basePath + '.webp', { throwIfNoEntry: false });
+        const source = fs.statSync(match, { throwIfNoEntry: false });
+        if (!output?.isFile() || !output.size || (source && output.mtimeMs < source.mtimeMs)) {
+            return match;
+        }
 
         replacements++;
         return `${basePath}.webp`;
